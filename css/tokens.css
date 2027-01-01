@@ -1,0 +1,65 @@
+/* Strand brand tokens. Light mode only. */
+
+@font-face { font-family: "Barlow"; font-weight: 300; font-display: swap; src: url("/fonts/barlow-300.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("/fonts/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("/fonts/barlow-500.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 100 900; font-display: swap; src: url("/fonts/geist-mono-variable.woff2") format("woff2"); }
+
+/* Arial, resized to Barlow's metrics, so text doesn't move when Barlow loads. */
+@font-face { font-family: "Barlow Fallback"; font-weight: 300; src: local("Arial"); size-adjust: 92.44%; ascent-override: 108.17%; descent-override: 21.63%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Fallback"; font-weight: 400; src: local("Arial"); size-adjust: 93.13%; ascent-override: 107.37%; descent-override: 21.47%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Fallback"; font-weight: 500; src: local("Arial"); size-adjust: 94.1%; ascent-override: 106.27%; descent-override: 21.25%; line-gap-override: 0%; }
+
+:root {
+  color-scheme: light;
+
+  --font-sans: "Barlow", "Barlow Fallback", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  /* Surfaces */
+  --bone: #F2F2F0;
+  --white: #FFFFFF;
+  --ink: #0A0A0A;
+  --ink-raised: #141414;
+
+  /* Text */
+  --text: #0A0A0A;
+  --text-body: #3A3A3A;
+  --text-secondary: #6B6B67;
+  --on-dark: #F2F2F0;
+  --on-dark-body: #C9C9C5;
+  --on-dark-secondary: #A8A8A3;
+  --on-dark-label: #8A8A86;
+  --success: #127A47;
+  --error: #C42B2B;
+
+  /* Rinse blue */
+  --blue: #2F4BFF;
+  --blue-hover: #4660FF;
+  --blue-text: #2238D6;
+  --blue-deep: #0E1238;
+  --blue-on-dark: #6F84FF;
+  --blue-wash: #E3E7FF;
+  --blue-tint: #F7F8FF;
+
+  --chrome: linear-gradient(135deg, #FFFFFF 0%, #8C8C8C 32%, #F0F0F0 52%, #7A7A7A 78%, #D8D8D8 100%);
+
+  /* Borders */
+  --border: #E2E2DE;
+  --border-control: #8A8A86;
+  --border-dark: #262626;
+
+  /* Radii */
+  --radius-control: 14px;
+  --radius-card: 18px;
+  --radius-panel: 22px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --page: 1200px;
+  --gutter: 24px;
+}
+
+@media (max-width: 599px) {
+  :root { --gutter: 16px; }
+}

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the Strand research group</title>
+<meta name="description" content="Six quick questions about your wash day routine. Join a small group that helps shape Strand.">
+<meta name="theme-color" content="#F2F2F0">
+<link rel="canonical" href="https://strandhair.app/research/">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Strand">
+<meta property="og:title" content="Join the Strand research group">
+<meta property="og:description" content="Six quick questions about your wash day routine. Join a small group that helps shape Strand.">
+<meta property="og:url" content="https://strandhair.app/research/">
+<meta property="og:image" content="https://strandhair.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Strand app icon next to the Strand Home screen, which shows the next wash day in 5 days, on a chrome disc.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Join the Strand research group">
+<meta name="twitter:description" content="Six quick questions about your wash day routine. Join a small group that helps shape Strand.">
+<meta name="twitter:image" content="https://strandhair.app/assets/og-image.png">
+<meta name="twitter:image:alt" content="The Strand app icon next to the Strand Home screen, which shows the next wash day in 5 days, on a chrome disc.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/fonts/barlow-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/site.config.js" defer></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/analytics.js" defer></script>
+<link rel="stylesheet" href="/css/research.css">
+<script src="/js/research.js" defer></script>
+</head>
+<body class="research">
+<header class="site-header">
+<div class="container">
+<a class="wordmark-link" href="/" aria-label="Strand home"><img src="/assets/strand-wordmark-black.svg" alt="Strand" width="115" height="14"></a>
+<p class="label phone-view" id="progress">About a minute</p>
+<a class="label desktop-view back-home" href="/">Back to Strand</a>
+</div>
+</header>
+
+<div class="container research__layout">
+<h1 class="sr-only">Join the Strand research group</h1>
+
+<aside class="research__aside desktop-view" aria-label="About the research group">
+<p class="label label--blue">Research group · 4 weeks</p>
+<p class="display">Help shape Strand.</p>
+<p class="body">A small group logs wash days for 4 weeks and tells us what works and what doesn’t.</p>
+<ul class="numbered">
+<li><span class="label label--blue">01</span>Log your wash days in Strand on your iPhone.</li>
+<li><span class="label label--blue">02</span>A 2-minute check-in each week.</li>
+<li><span class="label label--blue">03</span>Up to two 20-minute calls, if you’d like.</li>
+</ul>
+<div class="research__answers">
+<p><span class="label">Your answers</span><span class="label label--blue" id="answer-count">0 of 6</span></p>
+<div class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</aside>
+
+<main class="research__card">
+<noscript><p class="screen">These questions need JavaScript. Turn it on, or get the beta at strandhair.app/beta.</p></noscript>
+
+<section class="screen" id="screen-intro" aria-labelledby="intro-h" hidden>
+<div class="screen__intro phone-view">
+<p class="label label--blue">Research group · 4 weeks</p>
+<h2 class="display display--small">Help shape Strand.</h2>
+<p class="body">Six quick questions about your routine. If it’s a fit, you’ll join a small group that logs wash days for 4 weeks and tells us how it went.</p>
+<ul class="numbered">
+<li><span class="label label--blue">01</span>Log your wash days in Strand.</li>
+<li><span class="label label--blue">02</span>A 2-minute check-in each week.</li>
+<li><span class="label label--blue">03</span>Up to two 20-minute calls, if you’d like.</li>
+</ul>
+</div>
+<div class="screen__intro desktop-view">
+<h2 class="title" id="intro-h">Six quick questions about your routine, about a minute.</h2>
+<p class="body">None of them repeat what the app asks when you set up. If it’s a fit, you’ll install the beta right after.</p>
+</div>
+<div class="screen__foot"><button class="button" id="start" type="button">Start</button><a class="button button--outline" href="/beta/" data-location="research_intro">Just get the beta</a></div>
+</section>
+
+<section class="screen" id="screen-question" aria-labelledby="question-h" hidden>
+<p class="label desktop-view" id="question-count"></p>
+<h2 class="screen__title" id="question-h" tabindex="-1"></h2>
+<div class="options" id="options" role="group" aria-labelledby="question-h"></div>
+<div class="screen__back"><button class="text-link text-link--plain" type="button" data-back>Back</button><span class="fine desktop-view">Tip: press a number key to answer.</span></div>
+</section>
+
+<section class="screen" id="screen-email" aria-labelledby="email-h" hidden>
+<p class="label label--success">You’re a great fit</p>
+<h2 class="screen__title" id="email-h" tabindex="-1">Where should we send your welcome note?</h2>
+<form class="screen__form" id="research-form" data-list="research" novalidate>
+<div class="field">
+<label class="label" for="research-email">Email</label>
+<input class="input" id="research-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required aria-describedby="research-message">
+</div>
+<div class="sr-only" aria-hidden="true"><label>Company <input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
+<label class="checkbox"><input name="research_consent" type="checkbox" required data-error="Tick the first box to join the research group." aria-describedby="research-message"> I agree to join the 4-week research group. Strand can email me check-ins and link these answers to my Strand account. I can leave anytime.</label>
+<label class="checkbox checkbox--optional"><input name="marketing_consent" type="checkbox"> Also email me Strand news and beta updates. (Optional)</label>
+<p class="form-message" id="research-message" data-form-message aria-live="polite"></p>
+<div class="screen__foot">
+<button class="button" type="submit">Join and get the beta</button>
+<p class="fine">Research consent is separate from news emails. <a class="inline-link" href="/privacy.html">Privacy policy</a></p>
+</div>
+</form>
+<div class="screen__back screen__back--after"><button class="text-link text-link--plain" type="button" data-back>Back</button></div>
+</section>
+
+<section class="screen" id="screen-yes" aria-labelledby="yes-h" hidden>
+<h2 class="display display--outcome" id="yes-h" tabindex="-1">You’re in.</h2>
+<!-- On an iPhone: install here. -->
+<div class="screen__group" data-device="iphone">
+<p class="body">We’ve emailed you what happens next. Install now:</p>
+<ol class="next-steps">
+<li><strong>1.</strong> Get TestFlight from the <a class="inline-link" data-config-href="TESTFLIGHT_APP_URL" data-step="get_testflight" hidden>App Store</a>.</li>
+<li><strong>2.</strong> Open the Strand invite and install.</li>
+<li class="is-current"><strong>3.</strong> Create your Strand account with the same email, so your answers stay with your account.</li>
+</ol>
+<div class="screen__foot"><a class="button" data-config-href="TESTFLIGHT_URL" data-step="open_invite" hidden>Open in TestFlight</a></div>
+</div>
+<!-- On anything else: hand off to the phone. -->
+<div class="screen__group" data-device="desktop android" hidden>
+<p class="body">Strand runs on your iPhone. Scan the code with your iPhone camera to install, or open the welcome email we just sent on your phone.</p>
+<div class="handoff">
+<img class="qr" src="/assets/qr-beta.svg" alt="QR code that opens the install steps on your iPhone" width="168" height="168">
+<ol class="next-steps">
+<li><strong>1.</strong> On your iPhone, get TestFlight and open the Strand invite.</li>
+<li><strong>2.</strong> Log your last wash day.</li>
+<li class="is-current"><strong>3.</strong> Create your Strand account with the same email, so your answers stay with your account.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="screen" id="screen-open" aria-labelledby="open-h" hidden>
+<h2 class="display display--outcome" id="open-h" tabindex="-1">Thanks for telling us.</h2>
+<p class="body">This round of the research group is for people with a regular wash day routine. The beta is open to everyone, so you can start tracking today.</p>
+<div class="screen__foot"><a class="button" href="/beta/" data-location="research_open">Get the beta</a><a class="button button--outline" href="/#updates">Email me beta updates</a></div>
+<div class="screen__back screen__back--after"><button class="text-link text-link--plain" type="button" data-back>Back</button></div>
+</section>
+
+<section class="screen" id="screen-web" aria-labelledby="web-h" hidden>
+<h2 class="display display--outcome" id="web-h" tabindex="-1"><span data-phone-note="Android">On Android? </span>Use Strand on the web.</h2>
+<p class="body">The iPhone app is in beta, and the same Strand runs in your browser. This research round is iPhone only, but you can start tracking today.</p>
+<ol class="next-steps" data-phone-note="Android">
+<li><strong>1.</strong> Open Strand in Chrome.</li>
+<li><strong>2.</strong> Choose Add to Home screen from Chrome’s menu.</li>
+</ol>
+<div class="screen__foot"><a class="button" data-config-href="WEB_APP_URL" data-step="open_web_app" hidden>Open Strand on the web</a><a class="button button--outline" href="/#updates">Email me beta updates</a></div>
+<div class="screen__back screen__back--after"><button class="text-link text-link--plain" type="button" data-back>Back</button></div>
+</section>
+</main>
+</div>
+</body>
+</html>

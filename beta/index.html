@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the Strand beta</title>
+<meta name="description" content="Install the free Strand beta on your iPhone with TestFlight, or use Strand on the web on Android.">
+<meta name="theme-color" content="#F2F2F0">
+<link rel="canonical" href="https://strandhair.app/beta/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Strand">
+<meta property="og:title" content="Get the Strand beta">
+<meta property="og:description" content="Install the free Strand beta on your iPhone with TestFlight, or use Strand on the web on Android.">
+<meta property="og:url" content="https://strandhair.app/beta/">
+<meta property="og:image" content="https://strandhair.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Strand app icon next to the Strand Home screen, which shows the next wash day in 5 days, on a chrome disc.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Get the Strand beta">
+<meta name="twitter:description" content="Install the free Strand beta on your iPhone with TestFlight, or use Strand on the web on Android.">
+<meta name="twitter:image" content="https://strandhair.app/assets/og-image.png">
+<meta name="twitter:image:alt" content="The Strand app icon next to the Strand Home screen, which shows the next wash day in 5 days, on a chrome disc.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/fonts/barlow-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/site.config.js" defer></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/analytics.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="container">
+<a class="wordmark-link" href="/" aria-label="Strand home"><img src="/assets/strand-wordmark-black.svg" alt="Strand" width="115" height="14"></a>
+
+</div>
+</header>
+
+<main class="container beta" id="main" tabindex="-1">
+<p class="label label--blue">Public beta</p>
+<h1 class="display">Try Strand today.</h1>
+<p class="lead">Strand is in public beta on TestFlight, Apple’s app for testing new apps. It’s free and takes about two minutes.</p>
+<noscript><p class="small">Turn on JavaScript to see the install links.</p></noscript>
+
+<!-- iPhone -->
+<div class="install card" data-device="iphone" aria-labelledby="beta-iphone-h">
+<h2 class="title" id="beta-iphone-h" tabindex="-1">Get Strand in two steps</h2>
+<p class="small">Strand’s beta runs through TestFlight, Apple’s free app for testing new apps.</p>
+<ol class="install__steps">
+<li>
+<p class="subtitle"><span class="label label--blue">1</span>Get TestFlight</p>
+<a class="button button--outline" data-config-href="TESTFLIGHT_APP_URL" data-step="get_testflight" hidden>Open the App Store</a>
+<a class="text-link" href="#beta-step-2" data-step="skip_to_invite">Already have TestFlight? Skip to step 2</a>
+</li>
+<li class="is-current" id="beta-step-2" tabindex="-1">
+<p class="subtitle"><span class="label label--blue">2</span>Open the Strand invite</p>
+<a class="button" data-config-href="TESTFLIGHT_URL" data-step="open_invite" hidden>Open in TestFlight</a>
+<p class="small">Tap Accept, then Install. Then open Strand and log your last wash day.</p>
+</li>
+</ol>
+<p class="fine install__note">Needs iOS 16 or later. Free while in beta.</p>
+</div>
+
+<!-- Android -->
+<div class="install card" data-device="android" hidden>
+<div class="install" data-requires="WEB_APP_URL" hidden>
+<h2 class="title" id="beta-android-h" tabindex="-1">On Android? Use Strand on the web.</h2>
+<p class="small">The iPhone app is in beta. The same Strand runs in Chrome: open it, then choose Add to Home screen from Chrome’s menu.</p>
+<a class="button button--block" data-config-href="WEB_APP_URL" data-step="open_web_app" hidden>Open Strand on the web</a>
+</div>
+<a class="text-link text-link--plain text-link--center" href="/#updates" data-go-updates>Email me beta updates</a>
+</div>
+
+<!-- Desktop, iPad and Mac -->
+<div class="install card" data-device="desktop" hidden>
+<h2 class="title" id="beta-desktop-h" tabindex="-1">Send Strand to your iPhone</h2>
+<p class="small">Strand is made for iPhone. Scan with your iPhone camera to open the install steps there.</p>
+<div class="install__qr">
+<img class="qr" src="/assets/qr-beta.svg" alt="QR code that opens strandhair.app/beta on your iPhone" width="152" height="152">
+<div>
+<p class="small">No camera handy?</p>
+<details class="link-request" data-link-request="beta" data-requires="FORMS_ENDPOINT" hidden>
+<summary class="text-link">Email me the link</summary>
+<form data-form data-list="send_link" data-success="Sent. Open it on your iPhone." novalidate>
+<div class="field">
+<label class="label" for="beta-link-email">Email</label>
+<input class="input" id="beta-link-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required aria-describedby="beta-link-message">
+</div>
+<div class="sr-only" aria-hidden="true"><label>Company <input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
+<button class="button button--block" type="submit">Email me the link</button>
+<p class="form-message" id="beta-link-message" data-form-message aria-live="polite"></p>
+</form>
+</details>
+</div>
+</div>
+</div>
+</main>
+
+<footer class="container site-footer">
+<img src="/assets/strand-wordmark-black.svg" alt="Strand" width="99" height="12">
+<nav aria-label="Footer">
+<a class="label" href="/privacy.html">Privacy</a>
+<a class="label" data-config-href="CONTACT_EMAIL" hidden>Contact</a>
+</nav>
+<p class="label">© 2027 Strand</p>
+</footer>
+</body>
+</html>
