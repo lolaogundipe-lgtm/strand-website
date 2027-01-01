@@ -1,0 +1,85 @@
+/* /research/: the screener. One column on phones, two from 900px. */
+
+.research__layout { padding-block: 32px 24px; }
+.research__card { display: flex; min-height: calc(100vh - 133px); min-height: calc(100svh - 133px); }
+.desktop-view { display: none !important; }
+
+.screen { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.screen__intro, .screen__group { display: flex; flex-direction: column; gap: 16px; }
+.screen__group { flex: 1; }
+.screen__intro .numbered { margin-top: 8px; }
+.screen__title { font-size: 24px; line-height: 30px; font-weight: 400; }
+.display--outcome { font-size: 32px; line-height: 36px; }
+.screen__foot { display: flex; flex-direction: column; gap: 12px; margin-top: auto; }
+.screen__foot .button { min-height: 52px; }
+.screen__back { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.screen__back .text-link { min-width: 44px; justify-content: flex-start; }
+.screen__back--after { margin-top: 0; }
+.screen__form { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.checkbox--optional { color: var(--text-secondary); }
+
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--white);
+  font-size: 16px;
+  line-height: 20px;
+  text-align: left;
+}
+.option:hover { border-color: var(--blue-text); }
+.option[aria-pressed="true"] { background: var(--blue-wash); border-color: var(--blue-text); color: var(--blue-deep); }
+
+.next-steps { display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 20px; }
+.next-steps li { padding: 16px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-control); }
+.next-steps li.is-current { background: var(--blue-wash); border-color: var(--blue-text); }
+.next-steps strong { font-weight: 500; }
+
+.handoff { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; }
+.handoff .next-steps { flex: 1 1 280px; min-width: 0; }
+
+@media (max-width: 899px) {
+  .research .container { max-width: 480px; }
+}
+
+@media (min-width: 900px) {
+  .research .container { max-width: var(--page); }
+
+  .desktop-view { display: revert !important; }
+  .phone-view { display: none !important; }
+  .back-home { display: inline-flex !important; align-items: center; min-height: 44px; text-decoration: none; }
+
+  .research__layout { display: flex; align-items: flex-start; gap: 64px; padding-block: 64px; }
+  .research__aside { flex: 0 1 400px; min-width: 300px; display: flex !important; flex-direction: column; gap: 20px; }
+  .research__answers { margin-top: 12px; }
+  .research__answers p { display: flex; justify-content: space-between; }
+  .research__answers .label:first-child { font-size: 14px; font-weight: 500; color: var(--text); }
+  .bars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  .bars i { height: 6px; border-radius: 3px; background: var(--border); }
+  .bars i.is-done { background: var(--blue); }
+
+  .research__card { flex: 1; min-width: 0; min-height: 560px; padding: 48px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-panel); }
+  .screen { gap: 24px; }
+  .screen__intro.desktop-view { display: flex !important; gap: 20px; }
+  .screen__intro .body { color: var(--text-secondary); }
+  .screen__title { font-size: 32px; line-height: 36px; font-weight: 300; }
+  .display--outcome { font-size: 44px; line-height: 48px; }
+  .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .option { min-height: 56px; padding: 0 20px; }
+  .screen__foot { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .screen__foot .fine { flex: 1 1 200px; }
+  .screen__form { gap: 20px; }
+  .screen__form .field { max-width: 480px; }
+  .screen__form .checkbox { max-width: 560px; }
+  .screen .body { max-width: 560px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bars i { transition: background-color 150ms; }
+}
