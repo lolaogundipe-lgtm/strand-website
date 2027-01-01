@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strand: the wash day tracker for iPhone</title>
+<meta name="description" content="Log a wash day in one tap, know when your next one is due, and see which products are working for your hair. Free iPhone beta on TestFlight.">
+<!-- REFERENCE MOCKUP for Concept A. Not production code: see prompt-landing-v1.md -->
+
+<style>
+@font-face{font-family:'Barlow';font-weight:300;font-display:swap;src:url(../fonts/barlow-300.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(../fonts/barlow-400.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(../fonts/barlow-500.woff2) format('woff2')}
+@font-face{font-family:'Geist Mono';font-weight:100 900;font-display:swap;src:url(../fonts/geist-mono-variable.woff2) format('woff2')}
+
+body{margin:0;background:#F2F2F0}
+a{color:#2238D6}a:hover{color:#0E1238}
+.lbl{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.cap{text-transform:uppercase;letter-spacing:.03em;font-weight:300}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:14px;background:#2F4BFF;color:#fff;font:500 16px 'Barlow',sans-serif;text-decoration:none;border:0}
+.btn:hover{background:#4660FF;color:#fff}
+.chrome{background:linear-gradient(135deg,#FFFFFF 0%,#8C8C8C 32%,#F0F0F0 52%,#7A7A7A 78%,#D8D8D8 100%)}
+details summary{cursor:pointer;list-style:none}
+
+:focus-visible{outline:2px solid #2238D6;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+dialog#install{border:0;padding:0;margin:auto auto 0;width:100%;max-width:440px;border-radius:22px 22px 0 0;background:#fff;color:#0A0A0A}
+dialog#install::backdrop{background:rgba(10,10,10,.48)}
+@media (min-width:600px){dialog#install{margin:auto;border-radius:22px}}
+.coin{transition:transform 150ms cubic-bezier(.2,.8,.2,1)}
+.coin:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.routine{min-height:44px;padding:0 18px;border-radius:999px;font:400 14px 'Barlow',sans-serif;cursor:pointer;background:#fff;border:1px solid #8A8A86;color:#0A0A0A}
+.routine[aria-pressed="true"]{background:#E3E7FF;border-color:#2238D6;color:#0E1238}
+</style>
+
+</head>
+<body>
+
+<div style="font-family:'Barlow',system-ui,sans-serif;color:#0A0A0A;background:#F2F2F0;min-height:100vh">
+
+<header style="position:sticky;top:0;z-index:5;background:rgba(242,242,240,.92);border-bottom:1px solid #E2E2DE">
+<div style="max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<a href="#top" aria-label="Strand home" style="display:flex"><img src="../assets/strand-wordmark-black.svg" alt="Strand" style="height:14px;width:auto"></a>
+<nav aria-label="Main" style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+<a href="#loop" class="lbl" style="color:#6B6B67;text-decoration:none">How it works</a>
+<a href="#faq" class="lbl" style="color:#6B6B67;text-decoration:none">Questions</a>
+<a href="/beta" class="btn" data-cta="beta" data-track-location="nav" style="min-height:44px;padding:0 18px">Get the beta</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<section style="max-width:1200px;margin:0 auto;padding:80px 24px 64px;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 440px;min-width:0">
+<p class="lbl" style="margin:0 0 24px;color:#2238D6">Free iPhone beta · TestFlight</p>
+<h1 class="cap" style="margin:0;font-size:72px;line-height:76px">Know what’s working for your hair.</h1>
+<p style="margin:24px 0 32px;font-size:20px;line-height:30px;color:#3A3A3A;max-width:480px">Strand tracks your wash days, products and habits, so you can see what your hair likes instead of guessing.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<a href="/beta" class="btn" data-cta="beta" data-track-location="hero">Get the beta</a>
+<a href="#loop" style="font-size:16px;font-weight:500;color:#2238D6;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">See how it works</a>
+</div>
+<p class="lbl" style="margin:24px 0 0;color:#6B6B67">Free · iPhone · No account needed to start</p>
+</div>
+<div style="flex:1 1 440px;min-width:0;display:flex;justify-content:center;position:relative;min-height:560px">
+<div class="chrome" aria-hidden="true" style="position:absolute;top:40px;width:480px;height:480px;max-width:100%;border-radius:50%;box-shadow:inset 0 2px 8px rgba(255,255,255,.8),0 24px 60px rgba(10,10,10,.12)"></div>
+<img src="../assets/home.webp" alt="Strand Home screen: next wash day in 5 days, a week calendar, a Log wash day button, a wash day streak of 5 wash days and today's habits." style="position:relative;width:280px;height:auto;filter:drop-shadow(0 24px 40px rgba(10,10,10,.18))">
+</div>
+</section>
+
+<section aria-labelledby="for-h" style="background:#FFFFFF;border-top:1px solid #E2E2DE;border-bottom:1px solid #E2E2DE">
+<div style="max-width:1200px;margin:0 auto;padding:64px 24px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<div style="flex:1 1 360px;min-width:0">
+<h2 id="for-h" class="cap" style="margin:0;font-size:32px;line-height:36px">Built for real wash days.</h2>
+<p style="margin:16px 0 0;font-size:16px;line-height:24px;color:#6B6B67;max-width:400px">For curls, coils and long routines. Whether your wash day is three steps or eleven, Strand keeps the record.</p>
+</div>
+<div style="flex:1 1 520px;min-width:0">
+<div role="group" aria-label="Choose your routine" style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" class="routine" data-routine="curls" data-line="Log the products, steps and how your hair felt, then see which combinations you rate best." aria-pressed="true">Curls and coils</button>
+<button type="button" class="routine" data-routine="multi" data-line="Save your usual routine once, with each step’s time. Next time, one tap logs it." aria-pressed="false">Multi-step wash days</button>
+<button type="button" class="routine" data-routine="oil" data-line="Track scalp oiling and pre-wash treatments as daily habits or weekly goals." aria-pressed="false">Oiling and pre-wash</button>
+<button type="button" class="routine" data-routine="length" data-line="Add progress photos to a wash day and compare them side by side." aria-pressed="false">Growing length</button>
+
+</div>
+<p id="routine-line" aria-live="polite" style="margin:24px 0 0;font-size:20px;line-height:30px;font-weight:300">Log the products, steps and how your hair felt, then see which combinations you rate best.</p>
+</div>
+</div>
+</section>
+
+<section id="loop" aria-labelledby="loop-h" style="max-width:1200px;margin:0 auto;padding:96px 24px 64px">
+<p class="lbl" style="margin:0 0 16px;color:#2238D6">The wash day loop</p>
+<h2 id="loop-h" class="cap" style="margin:0 0 56px;font-size:44px;line-height:48px;max-width:760px">Your wash day takes hours. Logging it takes one tap.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px">
+<article style="display:flex;flex-direction:column;gap:16px">
+<div class="demo" style="align-self:center;width:280px;max-width:100%;background:#fff;border:1px solid #E2E2DE;border-radius:28px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:16px">
+<div style="width:100%;display:flex;justify-content:space-between"><span class="lbl" style="color:#6B6B67">Log wash day</span><span class="lbl" style="color:#6B6B67">Today</span></div>
+<div style="width:100%;border:1px solid #E2E2DE;border-radius:14px;padding:12px;box-sizing:border-box"><p style="margin:0;font-size:16px;font-weight:500">Sunday reset</p><p style="margin:2px 0 0;font-size:12px;color:#6B6B67">2 steps · 3 products · about 40 min</p></div>
+<button type="button" id="coin" class="coin chrome" aria-label="Try it: tap to log your usual routine" data-track="coin_tapped" style="width:168px;height:168px;border-radius:50%;border:0;cursor:pointer;box-shadow:0 0 0 8px #F2F2F0,0 0 0 9px #E2E2DE;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1C1C1C"><span id="coin-word" style="font:300 28px 'Barlow',sans-serif;letter-spacing:.12em">TAP</span><span id="coin-sub" class="lbl" style="color:#3A3A3A">to log</span></button>
+<div id="coin-toast" aria-live="polite" style="width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:14px;padding:0 12px;box-sizing:border-box;background:#F2F2F0;color:#6B6B67;font-size:14px"><span id="coin-msg">Try it: tap the coin.</span><button type="button" id="coin-undo" hidden class="lbl" style="min-height:44px;background:none;border:0;color:#6F84FF;cursor:pointer">Undo</button></div>
+<p class="lbl" style="margin:0;color:#6B6B67">A demo. Nothing is saved.</p>
+</div>
+<p class="lbl" style="margin:16px 0 0;color:#6B6B67">01 · Log</p>
+<h3 style="margin:0;font-size:24px;line-height:30px;font-weight:400">One tap logs your usual routine.</h3>
+<p style="margin:0;font-size:16px;line-height:24px;color:#3A3A3A">Add products, steps or how it went now, or later. Pick Yesterday to log a wash you already did. Undo is right there.</p>
+</article>
+<article style="display:flex;flex-direction:column;gap:16px">
+<img src="../assets/home.webp" alt="Home screen showing next wash day in 5 days and a wash day streak." style="width:240px;height:auto;align-self:center">
+<p class="lbl" style="margin:16px 0 0;color:#6B6B67">02 · Plan</p>
+<h3 style="margin:0;font-size:24px;line-height:30px;font-weight:400">Know your next wash day.</h3>
+<p style="margin:0;font-size:16px;line-height:24px;color:#3A3A3A">Strand learns how often you wash and counts down to the next one. Your streak follows your rhythm, and you can pause it for a protective style or a break.</p>
+</article>
+<article style="display:flex;flex-direction:column;gap:16px">
+<img src="../assets/progress.webp" alt="Progress screen with wash days on a calendar and What's working: three products rated 4 of 4, 3 of 4 and 1 of 4." style="width:240px;height:auto;align-self:center">
+<p class="lbl" style="margin:16px 0 0;color:#6B6B67">03 · Learn</p>
+<h3 style="margin:0;font-size:24px;line-height:30px;font-weight:400">See what works.</h3>
+<p style="margin:0;font-size:16px;line-height:24px;color:#3A3A3A">Rate products after a wash. Progress shows what’s working, so your next purchase is based on your own results.</p>
+</article>
+</div>
+</section>
+
+<section aria-labelledby="hab-h" style="max-width:1200px;margin:0 auto;padding:32px 24px 96px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 360px;min-width:0;display:flex;justify-content:center"><img src="../assets/habits.webp" alt="Habits screen: today's habits Scalp serum, Hair vitamins and Seal ends, and a weekly goal to deep condition twice a week." style="width:260px;height:auto"></div>
+<div style="flex:1 1 420px;min-width:0">
+<p class="lbl" style="margin:0 0 16px;color:#2238D6">Between washes</p>
+<h2 id="hab-h" class="cap" style="margin:0;font-size:44px;line-height:48px">Small habits, every day.</h2>
+<p style="margin:16px 0 0;font-size:20px;line-height:30px;color:#3A3A3A;max-width:440px">Track daily habits like scalp serum and weekly goals like deep conditioning, in one place, with reminders if you want them.</p>
+</div>
+</section>
+
+<section aria-labelledby="also-h" style="background:#0A0A0A;color:#F2F2F0">
+<div style="max-width:1200px;margin:0 auto;padding:80px 24px">
+<h2 id="also-h" class="lbl" style="margin:0 0 32px;font-size:14px;font-weight:500;color:#8A8A86">Also in Strand</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+<div style="background:#141414;border:1px solid #262626;border-radius:18px;padding:24px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6F84FF" stroke-width="1.5"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10"/></svg><h3 style="margin:16px 0 8px;font-size:16px;font-weight:500">Scan to add</h3><p style="margin:0;font-size:14px;line-height:20px;color:#A8A8A3">Scan a product’s barcode to add it to a wash day.</p></div>
+<div style="background:#141414;border:1px solid #262626;border-radius:18px;padding:24px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6F84FF" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg><h3 style="margin:16px 0 8px;font-size:16px;font-weight:500">Photo journal</h3><p style="margin:0;font-size:14px;line-height:20px;color:#A8A8A3">Keep progress photos with your wash days and compare them.</p></div>
+<div style="background:#141414;border:1px solid #262626;border-radius:18px;padding:24px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6F84FF" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><h3 style="margin:16px 0 8px;font-size:16px;font-weight:500">Hair profile</h3><p style="margin:0;font-size:14px;line-height:20px;color:#A8A8A3">Type, porosity, density, length and goals.</p></div>
+<div style="background:#141414;border:1px solid #262626;border-radius:18px;padding:24px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6F84FF" stroke-width="1.5"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/></svg><h3 style="margin:16px 0 8px;font-size:16px;font-weight:500">Reminders</h3><p style="margin:0;font-size:14px;line-height:20px;color:#A8A8A3">A nudge on wash day and for the habits you choose.</p></div>
+<div style="background:#141414;border:1px solid #262626;border-radius:18px;padding:24px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6F84FF" stroke-width="1.5"><path d="M5 12l4 4 10-10"/></svg><h3 style="margin:16px 0 8px;font-size:16px;font-weight:500">Start now</h3><p style="margin:0;font-size:14px;line-height:20px;color:#A8A8A3">No account needed. Create one when you want your history on any device.</p></div>
+</div>
+<div style="margin-top:64px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;border-top:1px solid #262626;padding-top:48px">
+<h2 class="cap" style="flex:1 1 320px;margin:0;font-size:32px;line-height:36px">Your hair, your record.</h2>
+<p style="flex:1 1 420px;margin:0;font-size:16px;line-height:24px;color:#C9C9C5">We don’t sell your personal information or use your data for third-party advertising. Download or delete your data from Settings at any time. <a href="#" style="color:#6F84FF">Privacy policy</a></p>
+</div>
+</div>
+</section>
+
+<section id="join" aria-labelledby="join-h" style="max-width:1200px;margin:0 auto;padding:96px 24px">
+<p class="lbl" style="margin:0 0 16px;color:#2238D6">Public beta</p>
+<h2 id="join-h" class="cap" style="margin:0;font-size:44px;line-height:48px">Try Strand today.</h2>
+<p style="margin:16px 0 48px;font-size:20px;line-height:30px;color:#3A3A3A;max-width:620px">Strand is in public beta on TestFlight, Apple’s app for testing new apps. It’s free and takes about two minutes.</p>
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<ol style="flex:1 1 440px;min-width:0;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+<li style="background:#fff;border:1px solid #E2E2DE;border-radius:18px;padding:24px;display:flex;gap:16px;align-items:flex-start"><span class="lbl" style="color:#2238D6;padding-top:4px">01</span><div><h3 style="margin:0;font-size:16px;font-weight:500">Get TestFlight</h3><p style="margin:4px 0 0;font-size:14px;line-height:20px;color:#6B6B67">Free from the App Store. Skip this if you already have it.</p></div></li>
+<li style="background:#fff;border:1px solid #E2E2DE;border-radius:18px;padding:24px;display:flex;gap:16px;align-items:flex-start"><span class="lbl" style="color:#2238D6;padding-top:4px">02</span><div><h3 style="margin:0;font-size:16px;font-weight:500">Open the Strand invite</h3><p style="margin:4px 0 0;font-size:14px;line-height:20px;color:#6B6B67">Tap Accept, then Install.</p></div></li>
+<li style="background:#fff;border:1px solid #E2E2DE;border-radius:18px;padding:24px;display:flex;gap:16px;align-items:flex-start"><span class="lbl" style="color:#2238D6;padding-top:4px">03</span><div><h3 style="margin:0;font-size:16px;font-weight:500">Log your last wash day</h3><p style="margin:4px 0 0;font-size:14px;line-height:20px;color:#6B6B67">Open Strand and tap once. That’s your first entry.</p></div></li>
+</ol>
+<div style="flex:1 1 360px;min-width:0;background:#fff;border:1px solid #E2E2DE;border-radius:18px;padding:32px;display:flex;gap:24px;flex-wrap:wrap;align-items:center">
+<div role="img" aria-label="QR code placeholder for strandhair.app/beta" style="width:152px;height:152px;border-radius:14px;background:repeating-linear-gradient(90deg,#0A0A0A 0 8px,#fff 8px 16px),#fff;opacity:.9;display:flex;align-items:center;justify-content:center"><span class="lbl" style="background:#fff;color:#0A0A0A;padding:4px 8px">QR</span></div>
+<div style="flex:1 1 160px;min-width:0">
+<h3 style="margin:0;font-size:16px;font-weight:500">On a computer?</h3>
+<p style="margin:4px 0 16px;font-size:14px;line-height:20px;color:#6B6B67">Scan with your iPhone camera, or we’ll email you the link.</p>
+<a href="#updates" style="font-size:14px;font-weight:500;color:#2238D6">Email me the link</a>
+</div>
+</div>
+</div>
+
+<section aria-labelledby="res-h" style="margin-top:24px;background:#0A0A0A;color:#F2F2F0;border-radius:22px;padding:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div style="flex:1 1 440px;min-width:0">
+<p class="lbl" style="margin:0 0 12px;color:#6F84FF">Research group · 4 weeks</p>
+<h3 id="res-h" class="cap" style="margin:0;font-size:32px;line-height:36px">Help shape Strand.</h3>
+<p style="margin:16px 0 0;font-size:16px;line-height:24px;color:#C9C9C5;max-width:480px">We’re looking for people with a regular wash day who want to tell us what works and what doesn’t. You install the same beta right away.</p>
+</div>
+<ul style="flex:1 1 320px;min-width:0;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px;color:#E2E2DE">
+<li style="display:flex;gap:12px"><span class="lbl" style="color:#6F84FF">01</span>Log your wash days in Strand for 4 weeks.</li>
+<li style="display:flex;gap:12px"><span class="lbl" style="color:#6F84FF">02</span>Answer a 2-minute check-in each week.</li>
+<li style="display:flex;gap:12px"><span class="lbl" style="color:#6F84FF">03</span>Join up to two 20-minute calls, if you’d like.</li>
+</ul>
+<div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:12px;align-items:stretch">
+<a href="/research" class="btn" data-track-location="research_card">Join the research group</a>
+<p class="lbl" style="margin:0;color:#8A8A86;text-align:center">6 questions · about a minute</p>
+</div>
+</section>
+<form id="updates" style="margin-top:24px;background:#fff;border:1px solid #E2E2DE;border-radius:18px;padding:32px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end">
+<div style="flex:1 1 280px;min-width:0">
+<h3 style="margin:0;font-size:16px;font-weight:500">Not ready to install? Get beta updates.</h3>
+<p style="margin:4px 0 16px;font-size:14px;line-height:20px;color:#6B6B67">On Android? <a href="#">Use Strand in your browser</a> today.</p>
+<label for="em" class="lbl" style="display:block;margin-bottom:8px;color:#6B6B67">Email</label>
+<input id="em" type="email" autocomplete="email" placeholder="you@email.com" style="width:100%;box-sizing:border-box;min-height:48px;border:1px solid #8A8A86;border-radius:14px;padding:0 16px;font:400 16px 'Barlow',sans-serif;background:#fff">
+</div>
+<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<label style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:20px;color:#3A3A3A;min-height:44px"><input type="checkbox" style="width:20px;height:20px;margin:0;accent-color:#2F4BFF"> Email me Strand news and beta updates.</label>
+<button type="button" class="btn">Keep me posted</button>
+<p style="margin:0;font-size:12px;line-height:16px;color:#6B6B67">We’ll only email you about Strand. Unsubscribe anytime. <a href="#">Privacy policy</a></p>
+</div>
+</form>
+</section>
+
+<section id="faq" aria-labelledby="faq-h" style="background:#fff;border-top:1px solid #E2E2DE">
+<div style="max-width:880px;margin:0 auto;padding:80px 24px">
+<h2 id="faq-h" class="cap" style="margin:0 0 32px;font-size:32px;line-height:36px">Questions</h2>
+<details style="border-top:1px solid #E2E2DE;padding:20px 0"><summary style="font-size:16px;font-weight:500">What is TestFlight?</summary><p style="margin:12px 0 0;font-size:16px;line-height:24px;color:#3A3A3A">Apple’s official app for trying apps before they reach the App Store. You install it once, then Strand installs through it.</p></details>
+<details style="border-top:1px solid #E2E2DE;padding:20px 0"><summary style="font-size:16px;font-weight:500">Is Strand free?</summary><p style="margin:12px 0 0;font-size:16px;line-height:24px;color:#3A3A3A">Yes, while it’s in beta.</p></details>
+<details style="border-top:1px solid #E2E2DE;padding:20px 0"><summary style="font-size:16px;font-weight:500">Do I need an account?</summary><p style="margin:12px 0 0;font-size:16px;line-height:24px;color:#3A3A3A">No. Start tracking right away and create an account later to keep your history on any device.</p></details>
+<details style="border-top:1px solid #E2E2DE;padding:20px 0"><summary style="font-size:16px;font-weight:500">Is there an Android version?</summary><p style="margin:12px 0 0;font-size:16px;line-height:24px;color:#3A3A3A">Not yet. Strand is iPhone only. Leave your email above and we’ll tell you if that changes.</p></details>
+<details style="border-top:1px solid #E2E2DE;padding:20px 0"><summary style="font-size:16px;font-weight:500">Which iPhones work?</summary><p style="margin:12px 0 0;font-size:16px;line-height:24px;color:#3A3A3A">iPhones that run iOS 16 or later.</p></details>
+<details style="border-top:1px solid #E2E2DE;border-bottom:1px solid #E2E2DE;padding:20px 0"><summary style="font-size:16px;font-weight:500">How do I send feedback?</summary><p style="margin:12px 0 0;font-size:16px;line-height:24px;color:#3A3A3A">In Strand, go to Profile, Settings, Feedback. You can also send a screenshot from the TestFlight app.</p></details>
+</div>
+</section>
+
+<section class="chrome" aria-labelledby="close-h">
+<div style="max-width:1200px;margin:0 auto;padding:120px 24px;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center">
+<img src="../assets/strand-wordmark-blue.svg" alt="" style="width:min(560px,80%);height:auto">
+<h2 id="close-h" class="cap" style="margin:0;font-size:32px;line-height:36px;color:#0A0A0A">Hair care deserves a system.</h2>
+<a href="/beta" class="btn" data-cta="beta" data-track-location="close">Get the beta</a>
+</div>
+</section>
+</main>
+
+<footer style="max-width:1200px;margin:0 auto;padding:32px 24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center">
+<img src="../assets/strand-wordmark-black.svg" alt="Strand" style="height:12px;width:auto">
+<nav aria-label="Footer" style="display:flex;gap:24px;flex-wrap:wrap"><a href="#" class="lbl" style="color:#6B6B67">Privacy</a><a href="#" class="lbl" style="color:#6B6B67">Terms</a><a href="#" class="lbl" style="color:#6B6B67">Support</a><a href="#" class="lbl" style="color:#6B6B67">Contact</a></nav>
+<p class="lbl" style="margin:0;color:#6B6B67">© 2027 Strand</p>
+</footer>
+</div>
+
+<dialog id="install" aria-labelledby="install-h">
+<div style="padding:12px 24px 28px;font-family:'Barlow',system-ui,sans-serif">
+<div aria-hidden="true" style="width:36px;height:5px;border-radius:3px;background:#C9C9C5;margin:0 auto 16px"></div>
+<!-- iPhone -->
+<div data-device="iphone">
+<h2 id="install-h" style="margin:0;font-size:24px;line-height:30px;font-weight:400">Get Strand in two steps</h2>
+<p style="margin:8px 0 20px;font-size:14px;line-height:20px;color:#6B6B67">Strand’s beta runs through TestFlight, Apple’s free app for testing new apps.</p>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+<li style="display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #E2E2DE;border-radius:18px"><span style="font-size:16px;font-weight:500"><span class="lbl" style="color:#2238D6">1</span>&nbsp; Get TestFlight</span>
+<a href="https://apps.apple.com/app/id899247664" data-step="get_testflight" style="min-height:48px;border-radius:14px;border:1px solid #8A8A86;display:flex;align-items:center;justify-content:center;font-weight:500;color:#0A0A0A;text-decoration:none">Open the App Store</a>
+<a href="#step-2" data-step="skip_to_invite" style="font-size:14px;min-height:44px;display:flex;align-items:center">Already have TestFlight? Skip to step 2</a></li>
+<li id="step-2" style="display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #2238D6;border-radius:18px;background:#F7F8FF"><span style="font-size:16px;font-weight:500"><span class="lbl" style="color:#2238D6">2</span>&nbsp; Open the Strand invite</span>
+<a href="TESTFLIGHT_PUBLIC_LINK" data-step="open_invite" class="btn">Open in TestFlight</a>
+<span style="font-size:14px;line-height:20px;color:#6B6B67">Tap Accept, then Install. Then open Strand and log your last wash day.</span></li>
+</ol>
+<p style="margin:16px 0 0;font-size:12px;line-height:16px;color:#6B6B67">Needs iOS 16 or later. Free while in beta.</p>
+</div>
+<!-- Android -->
+<div data-device="android" hidden>
+<h2 style="margin:0;font-size:24px;line-height:30px;font-weight:400">On Android? Use Strand on the web.</h2>
+<p style="margin:8px 0 20px;font-size:14px;line-height:20px;color:#6B6B67">The iPhone app is in beta. The same Strand runs in Chrome: open it, then choose Add to Home screen from Chrome’s menu.</p>
+<a href="WEB_APP_URL" data-step="open_web_app" class="btn" style="width:100%;box-sizing:border-box">Open Strand on the web</a>
+<a href="#updates" data-close style="margin-top:8px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500">Email me beta updates</a>
+</div>
+<!-- Desktop, iPad, Mac -->
+<div data-device="desktop" hidden>
+<h2 style="margin:0;font-size:24px;line-height:30px;font-weight:400">Send Strand to your iPhone</h2>
+<p style="margin:8px 0 20px;font-size:14px;line-height:20px;color:#6B6B67">Strand is made for iPhone. Scan with your iPhone camera to open the install steps there.</p>
+<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+<img src="../assets/qr-placeholder.svg" alt="QR code that opens strandhair.app/beta on your iPhone" width="152" height="152" style="border-radius:12px;border:1px solid #E2E2DE">
+<div style="flex:1 1 160px"><p style="margin:0 0 8px;font-size:14px;line-height:20px;color:#6B6B67">No camera handy?</p><a href="#updates" data-close data-step="email_link" style="font-size:14px;font-weight:500">Email me the link</a></div>
+</div>
+</div>
+<form method="dialog" style="margin-top:16px"><button type="submit" style="width:100%;min-height:44px;border-radius:14px;border:1px solid #E2E2DE;background:#fff;font:500 14px 'Barlow',sans-serif;cursor:pointer">Close</button></form>
+</div>
+</dialog>
+
+<script>
+// Reference behaviour only. Production: see prompt-landing-v1.md.
+(function () {
+  var ua = navigator.userAgent || '';
+  var device = /iPhone|iPod/.test(ua) ? 'iphone' : /Android/.test(ua) ? 'android' : 'desktop';
+  // CTA labels by device
+  var labels = { iphone: 'Get the beta', android: 'Open Strand on the web', desktop: 'Send to my iPhone' };
+  document.querySelectorAll('[data-cta="beta"]').forEach(function (a) {
+    if (a.closest('header')) return; // keep the nav button short
+    a.textContent = labels[device];
+  });
+  // Install sheet
+  var dlg = document.getElementById('install');
+  dlg.querySelectorAll('[data-device]').forEach(function (el) { el.hidden = el.getAttribute('data-device') !== device; });
+  document.querySelectorAll('[data-cta="beta"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); });
+  });
+  dlg.querySelectorAll('[data-close]').forEach(function (a) { a.addEventListener('click', function () { dlg.close(); }); });
+  // Routine picker
+  var line = document.getElementById('routine-line');
+  document.querySelectorAll('.routine').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.routine').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      line.textContent = b.getAttribute('data-line');
+    });
+  });
+  // Coin demo
+  var coin = document.getElementById('coin'), word = document.getElementById('coin-word'), sub = document.getElementById('coin-sub');
+  var toast = document.getElementById('coin-toast'), msg = document.getElementById('coin-msg'), undo = document.getElementById('coin-undo');
+  var logged = false;
+  function render() {
+    word.textContent = logged ? 'SAVED' : 'TAP';
+    sub.textContent = logged ? 'Sunday reset' : 'to log';
+    msg.textContent = logged ? 'Wash day saved. 6 wash days in a row.' : 'Try it: tap the coin.';
+    toast.style.background = logged ? '#0A0A0A' : '#F2F2F0';
+    toast.style.color = logged ? '#F2F2F0' : '#6B6B67';
+    undo.hidden = !logged;
+    coin.setAttribute('aria-label', logged ? 'Wash day logged. Tap again to undo' : 'Try it: tap to log your usual routine');
+  }
+  coin.addEventListener('click', function () { logged = !logged; render(); });
+  undo.addEventListener('click', function () { logged = false; render(); coin.focus(); });
+})();
+
+</script>
+</body>
+</html>
