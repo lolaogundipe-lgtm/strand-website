@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the Strand research group</title>
+<meta name="robots" content="noindex">
+<!-- REFERENCE MOCKUP for the /research screener. Not production code: see prompt-landing-v1.md -->
+<style>
+@font-face{font-family:'Barlow';font-weight:300;font-display:swap;src:url(../fonts/barlow-300.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(../fonts/barlow-400.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(../fonts/barlow-500.woff2) format('woff2')}
+@font-face{font-family:'Geist Mono';font-weight:100 900;font-display:swap;src:url(../fonts/geist-mono-variable.woff2) format('woff2')}
+body{margin:0;background:#F2F2F0;color:#0A0A0A;font-family:'Barlow',system-ui,sans-serif}
+a{color:#2238D6}
+:focus-visible{outline:2px solid #2238D6;outline-offset:2px}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;box-sizing:border-box}
+.top{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E2E2DE}
+.lbl{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.cap{text-transform:uppercase;letter-spacing:.03em;font-weight:300;font-size:32px;line-height:36px;margin:0}
+.screen{flex:1;display:flex;flex-direction:column;gap:16px;padding:32px 16px 24px}
+.screen[hidden]{display:none}
+h1.q{margin:0;font-size:24px;line-height:30px;font-weight:400}
+.opt{min-height:52px;text-align:left;padding:0 16px;border-radius:14px;border:1px solid #8A8A86;background:#fff;font:400 16px 'Barlow',sans-serif;color:#0A0A0A;cursor:pointer;width:100%}
+.pri{width:100%;min-height:52px;border-radius:14px;border:0;background:#2F4BFF;color:#fff;font:500 16px 'Barlow',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.pri[disabled]{opacity:.4;cursor:not-allowed}
+.sec{width:100%;min-height:48px;border-radius:14px;border:1px solid #8A8A86;background:#fff;color:#0A0A0A;font:500 16px 'Barlow',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.txt{min-height:44px;background:none;border:0;font:500 14px 'Barlow',sans-serif;color:#2238D6;cursor:pointer;align-self:flex-start}
+input[type=email]{min-height:48px;border:1px solid #8A8A86;border-radius:14px;padding:0 16px;font:400 16px 'Barlow',sans-serif;background:#fff}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:20px;min-height:44px}
+.check input{width:20px;height:20px;margin:0;flex:none;accent-color:#2F4BFF}
+.card{background:#fff;border:1px solid #E2E2DE;border-radius:14px;padding:16px;font-size:14px;line-height:20px}
+.err{color:#C42B2B;font-size:14px;margin:0}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.layout{flex:1;display:block}
+.aside{display:none}
+.segs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.segs i{height:6px;border-radius:3px;background:#E2E2DE}
+.segs i.on{background:#2F4BFF}
+.qr{display:none}
+@media (min-width:900px){
+ .wrap{max-width:1200px}
+ .layout{display:flex;gap:64px;align-items:flex-start;padding:64px 24px}
+ .aside{display:flex;flex-direction:column;gap:20px;flex:0 0 400px}
+ main{flex:1;min-width:0;background:#fff;border:1px solid #E2E2DE;border-radius:22px;min-height:560px;display:flex}
+ main .screen{padding:48px}
+ #q-opts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #s-intro .intro-aside-dup{display:none}
+ .is-desktop .qr{display:block}
+ .is-desktop .phone-only{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/" aria-label="Strand home"><img src="../assets/strand-wordmark-black.svg" alt="Strand" style="height:12px;width:auto"></a><span class="lbl" id="progress" style="color:#6B6B67">About a minute</span></div>
+
+<div class="layout">
+<aside class="aside" aria-label="About the research group">
+<p class="lbl" style="margin:0;color:#2238D6">Research group · 4 weeks</p>
+<p class="cap" style="font-size:44px;line-height:48px">Help shape Strand.</p>
+<p style="margin:0;font-size:16px;line-height:24px;color:#3A3A3A">A small group logs wash days for 4 weeks and tells us what works and what doesn’t.</p>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px">
+<li><span class="lbl" style="color:#2238D6">01</span>&nbsp; Log your wash days in Strand on your iPhone.</li>
+<li><span class="lbl" style="color:#2238D6">02</span>&nbsp; A 2-minute check-in each week.</li>
+<li><span class="lbl" style="color:#2238D6">03</span>&nbsp; Up to two 20-minute calls, if you’d like.</li>
+</ul>
+<div><div style="display:flex;justify-content:space-between"><span class="lbl" style="font-size:14px;font-weight:500">Your answers</span><span class="lbl" id="seg-text" style="color:#2238D6">0 of 6</span></div><div class="segs" id="segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</aside>
+<main>
+<section class="screen" id="s-intro" aria-labelledby="intro-h">
+<p class="lbl intro-aside-dup" style="margin:0;color:#2238D6">Research group · 4 weeks</p>
+<h1 id="intro-h" class="cap">Help shape Strand.</h1>
+<p style="margin:0;font-size:16px;line-height:24px;color:#3A3A3A">Six quick questions about your routine. If it’s a fit, you’ll join a small group that logs wash days for 4 weeks and tells us how it went.</p>
+<ul style="margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px">
+<li><span class="lbl" style="color:#2238D6">01</span>&nbsp; Log your wash days in Strand.</li>
+<li><span class="lbl" style="color:#2238D6">02</span>&nbsp; A 2-minute check-in each week.</li>
+<li><span class="lbl" style="color:#2238D6">03</span>&nbsp; Up to two 20-minute calls, if you’d like.</li>
+</ul>
+<div class="foot"><button type="button" class="pri" id="start">Start</button><a href="/beta" class="sec">Just get the beta</a></div>
+</section>
+
+<section class="screen" id="s-q" hidden aria-labelledby="q-h">
+<h1 class="q" id="q-h" tabindex="-1"></h1>
+<div role="group" aria-labelledby="q-h" id="q-opts" style="display:flex;flex-direction:column;gap:8px"></div>
+<button type="button" class="txt" id="back" style="margin-top:auto">Back</button>
+</section>
+
+<section class="screen" id="s-email" hidden aria-labelledby="em-h">
+<p class="lbl" style="margin:0;color:#127A47">You’re a great fit</p>
+<h1 class="q" id="em-h" tabindex="-1">Where should we send your welcome note?</h1>
+<form id="research-form" novalidate style="display:flex;flex-direction:column;gap:16px;flex:1">
+<label for="r-email" class="lbl" style="color:#6B6B67">Email</label>
+<input id="r-email" name="email" type="email" autocomplete="email" required aria-describedby="r-err">
+<label class="check"><input type="checkbox" id="r-consent" name="research_consent"> I agree to join the 4-week research group. Strand can email me check-ins and link these answers to my Strand account. I can leave anytime.</label>
+<label class="check" style="color:#6B6B67"><input type="checkbox" name="marketing_consent"> Also email me Strand news and beta updates. (Optional)</label>
+<p class="err" id="r-err" role="alert" hidden></p>
+<div class="foot"><button type="submit" class="pri" id="r-submit" disabled>Join and get the beta</button><p style="margin:0;font-size:12px;line-height:16px;color:#6B6B67">Research consent is separate from news emails. <a href="/privacy.html">Privacy policy</a></p></div>
+</form>
+</section>
+
+<section class="screen" id="s-yes" hidden aria-labelledby="yes-h">
+<h1 id="yes-h" class="cap" tabindex="-1">You’re in.</h1>
+<p class="phone-only" style="margin:0;font-size:16px;line-height:24px;color:#3A3A3A">We’ve emailed you what happens next. Install now:</p>
+<div class="qr"><p style="margin:0 0 16px;font-size:16px;line-height:24px;color:#3A3A3A">Strand runs on your iPhone. Scan the code with your iPhone camera, or open the welcome email we just sent on your phone.</p><img src="../assets/qr-placeholder.svg" alt="QR code that opens the install steps on your iPhone" width="168" height="168" style="border:1px solid #E2E2DE;border-radius:14px"></div>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+<li class="card"><b style="font-weight:500">1.</b> Get TestFlight from the <a href="https://apps.apple.com/app/id899247664">App Store</a>.</li>
+<li class="card"><b style="font-weight:500">2.</b> Open the Strand invite and install.</li>
+<li class="card" style="background:#E3E7FF;border-color:#2238D6"><b style="font-weight:500">3.</b> Create your Strand account with the same email, so your answers stay with your account.</li>
+</ol>
+<div class="foot phone-only"><a href="TESTFLIGHT_PUBLIC_LINK" class="pri">Open in TestFlight</a></div>
+</section>
+
+<section class="screen" id="s-open" hidden aria-labelledby="open-h">
+<h1 id="open-h" class="cap" tabindex="-1">Thanks for telling us.</h1>
+<p style="margin:0;font-size:16px;line-height:24px;color:#3A3A3A">This round of the research group is for people with a regular wash day routine. The beta is open to everyone, so you can start tracking today.</p>
+<div class="foot"><a href="/beta" class="pri">Get the beta</a><a href="/#updates" class="sec">Email me beta updates</a></div>
+</section>
+
+<section class="screen" id="s-android" hidden aria-labelledby="and-h">
+<h1 id="and-h" class="cap" tabindex="-1">On Android? Use Strand on the web.</h1>
+<p style="margin:0;font-size:16px;line-height:24px;color:#3A3A3A">The iPhone app is in beta, and the same Strand runs in your browser. This research round is iPhone only, but you can start tracking today.</p>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+<li class="card"><b style="font-weight:500">1.</b> Open Strand in Chrome.</li>
+<li class="card"><b style="font-weight:500">2.</b> Choose Add to Home screen from Chrome’s menu.</li>
+</ol>
+<div class="foot"><a href="WEB_APP_URL" class="pri">Open Strand on the web</a><a href="/#updates" class="sec">Email me beta updates</a></div>
+</section>
+</main>
+</div>
+</div>
+<script>
+// Reference behaviour only. Production: see prompt-landing-v1.md (endpoint, analytics, validation).
+(function () {
+  var Q = [
+    { id: 'phone', title: 'Which phone do you use?', opts: ['iPhone (iOS 16 or later)', 'Android', 'An older iPhone'] },
+    { id: 'last_wash', title: 'When was your last wash day?', opts: ['This week', '1–2 weeks ago', 'Longer ago'] },
+    { id: 'routine', title: 'How would you describe your routine?', opts: ['I follow a named method', 'My own routine I repeat', 'It changes most times', 'No set routine'] },
+    { id: 'tracking', title: 'How do you keep track of what you use and how it went?', opts: ['Notes app', 'Photos', 'Spreadsheet or doc', 'Another app', 'Memory', 'I don’t'] },
+    { id: 'tries_new', title: 'How often do you try a new product or technique?', opts: ['Most wash days', 'About monthly', 'A few times a year', 'Rarely'] },
+    { id: 'commit', title: 'Can you log your wash days in Strand for 4 weeks and answer a 2-minute check-in each week?', opts: ['Yes', 'Not sure'] }
+  ];
+  if (!/iPhone|iPod|Android/.test(navigator.userAgent || '')) document.documentElement.classList.add('is-desktop');
+  var i = 0, a = {};
+  var $ = function (id) { return document.getElementById(id); };
+  var progress = $('progress');
+  function show(id) {
+    ['s-intro', 's-q', 's-email', 's-yes', 's-open', 's-android'].forEach(function (s) { $(s).hidden = s !== id; });
+    var h = $(id).querySelector('h1'); if (h && id !== 's-intro') h.focus();
+    var done = id === 's-q' ? i : (id === 's-intro' ? 0 : 6);
+    document.querySelectorAll('#segs i').forEach(function (el, k) { el.className = k < done ? 'on' : ''; });
+    $('seg-text').textContent = done + ' of 6';
+    progress.textContent = id === 's-q' ? 'Question ' + (i + 1) + ' of ' + Q.length : id === 's-intro' ? 'About a minute' : '';
+  }
+  function segment() {
+    if (a.tracking === 'Memory' || a.tracking === 'I don’t') return 'memory_only';
+    if (a.tries_new === 'Most wash days' || a.tries_new === 'About monthly') return 'experimenter';
+    return 'core';
+  }
+  function renderQ() {
+    var q = Q[i]; $('q-h').textContent = q.title;
+    var box = $('q-opts'); box.innerHTML = '';
+    q.opts.forEach(function (label) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = label;
+      b.addEventListener('click', function () { answer(label); }); box.appendChild(b);
+    });
+    show('s-q');
+  }
+  function answer(label) {
+    a[Q[i].id] = label;
+    if (Q[i].id === 'phone' && label !== 'iPhone (iOS 16 or later)') return show('s-android');
+    if (i < Q.length - 1) { i++; return renderQ(); }
+    var fit = a.commit === 'Yes' && a.last_wash !== 'Longer ago' && !(a.routine === 'No set routine' && a.tries_new === 'Rarely');
+    show(fit ? 's-email' : 's-open');
+  }
+  $('start').addEventListener('click', function () { i = 0; a = {}; renderQ(); });
+  $('back').addEventListener('click', function () { if (i > 0) { i--; renderQ(); } else show('s-intro'); });
+  $('r-consent').addEventListener('change', function (e) { $('r-submit').disabled = !e.target.checked; });
+  $('research-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = $('r-email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('r-err').textContent = 'Enter a valid email.'; $('r-err').hidden = false; return; }
+    // Production: POST { list:'research', email, answers:a, segment:segment(), research_consent:true, marketing_consent, consented_at, source } then show 's-yes'.
+    show('s-yes');
+  });
+})();
+</script>
+</body>
+</html>
