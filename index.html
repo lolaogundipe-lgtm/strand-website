@@ -40,7 +40,7 @@
 <nav aria-label="Main">
 <a class="label" href="#loop">How it works</a>
 <a class="label" href="#faq">Questions</a>
-<a class="button button--compact" href="/beta/" data-cta="beta" data-location="nav" data-fixed-label>Get the beta</a>
+<a class="button button--compact" href="/beta/" data-cta="beta" data-location="nav" data-fixed-label data-android-text="Open Strand">Get the beta</a>
 </nav>
 </div>
 </header>
@@ -48,14 +48,15 @@
 <main id="main" tabindex="-1">
 <section class="container hero" data-section="hero">
 <div class="hero__copy">
-<p class="label label--blue">Free iPhone beta · TestFlight</p>
+<p class="label label--blue" data-android-text="Free on Android · In your browser">Free iPhone beta · TestFlight</p>
 <h1 class="display display--hero">Know what’s working for your hair.</h1>
 <p class="lead">Strand tracks your wash days, products and habits, so you can see what your hair likes instead of guessing.</p>
 <div class="hero__actions">
 <a class="button" href="/beta/" data-cta="beta" data-location="hero">Get the beta</a>
-<a class="text-link text-link--plain text-link--large" href="#loop">See how it works</a>
+<span class="hero__web-app" data-device="desktop" hidden><a class="button button--outline" data-config-href="WEB_APP_URL" data-step="open_web_app" hidden>On Android? Use the web app</a></span>
 </div>
-<p class="label hero__note">Free · iPhone · No account needed to start</p>
+<p class="hero__more"><a class="text-link text-link--plain text-link--large" href="#loop">See how it works</a></p>
+<p class="label hero__note" data-android-text="Free · No account needed to start">Free · iPhone · No account needed to start</p>
 </div>
 <div class="hero__media">
 <div class="hero__disc chrome" aria-hidden="true"></div>
@@ -86,13 +87,7 @@
 <h2 class="display" id="loop-h">Your wash day takes hours. Logging it takes one tap.</h2>
 <div class="loop__grid">
 <article class="beat">
-<div class="demo">
-<div class="demo__head"><span class="label">Log wash day</span><span class="label">Today</span></div>
-<div class="demo__routine"><p class="subtitle">Sunday reset</p><p class="fine">2 steps · 3 products · about 40 min</p></div>
-<button class="coin chrome" id="coin" type="button" aria-label="Try it: tap to log your usual routine"><span class="coin__word" id="coin-word">TAP</span> <span class="label" id="coin-sub">to log</span></button>
-<div class="toast" id="coin-toast"><span id="coin-message" aria-live="polite">Try it: tap the coin.</span><button class="label" id="coin-undo" type="button" hidden>Undo</button></div>
-<p class="label">A demo. Nothing is saved.</p>
-</div>
+<img class="beat__phone" src="/assets/log.webp" width="600" height="1276" loading="lazy" alt="Log wash day screen: the usual routine, Sunday reset, with 2 steps and 3 products, and a chrome Tap to log button.">
 <p class="label">01 · Log</p>
 <h3 class="title">One tap logs your usual routine.</h3>
 <p class="body">Add products, steps or how it went now, or later. Pick Yesterday to log a wash you already did. Undo is right there.</p>
@@ -169,6 +164,14 @@
 </div>
 </div>
 
+<div class="card web-app" data-requires="WEB_APP_URL" hidden>
+<div>
+<h3 class="subtitle">On Android?</h3>
+<p class="small">Use Strand in your browser today. There’s no app to install.</p>
+</div>
+<a class="button button--outline" data-config-href="WEB_APP_URL" data-step="open_web_app" hidden>Open the web app</a>
+</div>
+
 <section class="research-card on-dark" aria-labelledby="research-h">
 <div class="research-card__copy">
 <p class="label label--blue-on-dark">Research group · 4 weeks</p>
@@ -187,20 +190,20 @@
 </section>
 
 <form class="card updates" id="updates" data-form data-list="updates" data-success="You’re on the list. We’ll email you when there’s news." data-requires="FORMS_ENDPOINT" novalidate hidden>
-<div class="updates__column">
-<h3 class="subtitle">Not ready to install? Get beta updates.</h3>
-<p class="small"><span data-requires="WEB_APP_URL" hidden>On Android? <a class="inline-link" data-config-href="WEB_APP_URL" data-step="open_web_app" hidden>Use Strand in your browser</a> today.</span></p>
+<div class="updates__intro">
+<h3 class="display display--small">Not ready to install?</h3>
+<p>Get beta updates. We’ll email you when there’s news about Strand.</p>
+</div>
+<div class="updates__fields">
 <div class="field">
 <label class="label" for="updates-email">Email</label>
 <input class="input" id="updates-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required aria-describedby="updates-message">
 </div>
 <div class="sr-only" aria-hidden="true"><label>Company <input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
-</div>
-<div class="updates__column updates__column--action">
 <label class="checkbox"><input name="marketing_consent" type="checkbox" required data-error="Tick the box so we can email you." aria-describedby="updates-message"> Email me Strand news and beta updates.</label>
 <button class="button" type="submit">Keep me posted</button>
 <p class="form-message" id="updates-message" data-form-message aria-live="polite"></p>
-<p class="fine">We’ll only email you about Strand. Unsubscribe anytime. <a class="inline-link" href="/privacy.html">Privacy policy</a></p>
+<p class="fine">Unsubscribe anytime. <a class="inline-link" href="/privacy.html">Privacy policy</a></p>
 </div>
 </form>
 </section>
@@ -211,7 +214,7 @@
 <details data-faq="what_is_testflight"><summary class="subtitle">What is TestFlight?</summary><p>Apple’s official app for trying apps before they reach the App Store. You install it once, then Strand installs through it.</p></details>
 <details data-faq="is_it_free"><summary class="subtitle">Is Strand free?</summary><p>Yes, while it’s in beta.</p></details>
 <details data-faq="need_account"><summary class="subtitle">Do I need an account?</summary><p>No. Start tracking right away and create an account later to keep your history on any device.</p></details>
-<details data-faq="android"><summary class="subtitle">Is there an Android version?</summary><p>Not yet. Strand is iPhone only. Leave your email above and we’ll tell you if that changes.</p></details>
+<details data-faq="android"><summary class="subtitle">Is there an Android version?</summary><p>There’s no Android app yet<span data-requires="WEB_APP_URL" hidden>, but you can <a class="inline-link" data-config-href="WEB_APP_URL" data-step="open_web_app" hidden>use Strand in your browser</a> today</span>.</p></details>
 <details data-faq="which_iphones"><summary class="subtitle">Which iPhones work?</summary><p>iPhones that run iOS 16 or later.</p></details>
 <details data-faq="feedback"><summary class="subtitle">How do I send feedback?</summary><p>In Strand, go to Profile, Settings, Feedback. You can also send a screenshot from the TestFlight app.</p></details>
 </div>
