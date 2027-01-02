@@ -124,7 +124,6 @@ a:hover { color: var(--blue-deep); }
 }
 .text-link:hover { color: var(--blue-deep); }
 .text-link--plain { text-decoration: none; }
-.text-link--large { font-size: 16px; }
 .text-link--center { display: flex; justify-content: center; }
 
 /* Links inside a sentence get a 44px tap area without moving the text. */
@@ -214,7 +213,6 @@ a:hover { color: var(--blue-deep); }
 .hero__copy .lead { margin: 24px 0 32px; max-width: 480px; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .hero__web-app:not([hidden]) { display: contents; }
-.hero__more { margin-top: 16px; }
 .hero__note { margin-top: 24px; }
 .hero__media { position: relative; flex: 1 1 440px; min-width: 0; min-height: 560px; display: flex; justify-content: center; }
 .hero__disc {
@@ -270,11 +268,6 @@ a:hover { color: var(--blue-deep); }
 
 .also .container { padding-block: 80px; }
 .also__label { font-size: 14px; font-weight: 500; margin-bottom: 32px; }
-.also__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-.feature { padding: 24px; background: var(--ink-raised); border: 1px solid var(--border-dark); border-radius: var(--radius-card); }
-.feature svg { display: block; fill: none; stroke: var(--blue-on-dark); stroke-width: 1.5; }
-.feature h3 { margin: 22px 0 8px; }
-.feature p { font-size: 14px; line-height: 20px; color: var(--on-dark-secondary); }
 .also__privacy {
   display: flex;
   flex-wrap: wrap;
@@ -414,9 +407,7 @@ html.sheet-open { overflow: hidden; }
   .hero__copy .lead { margin: 16px 0 24px; font-size: 16px; line-height: 24px; }
   .hero__actions { flex-direction: column; align-items: stretch; gap: 8px; }
   .hero__actions .button { min-height: 52px; }
-  .hero__more { margin-top: 8px; }
-  .hero__more .text-link { display: flex; justify-content: center; }
-  .hero__note { margin-top: 8px; text-align: center; }
+  .hero__note { margin-top: 16px; text-align: center; }
   .hero__media { min-height: 0; height: 400px; overflow: hidden; }
   .hero__disc { width: 320px; box-shadow: none; }
   .hero__phone { width: 220px; filter: none; }
