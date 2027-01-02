@@ -1,6 +1,6 @@
 /*
  * Shared behaviour: device detection, config links, the install sheet, forms
- * and the two home page demos. Other scripts use window.Strand.
+ * and the routine picker. Other scripts use window.Strand.
  */
 (function () {
   'use strict';
@@ -221,6 +221,11 @@
     if (updatesOnly) cta.href = '/#updates';
   });
 
+  // Wording that only makes sense for iPhone, swapped for Android visitors.
+  if (device === 'android' && webApp) {
+    each('[data-android-text]', function (el) { el.textContent = el.getAttribute('data-android-text'); });
+  }
+
   function panelHeading() {
     var heading = null;
     each('[data-device]', function (panel) {
@@ -300,38 +305,6 @@
       track('Demo Interacted', { action: 'routine_selected', routine: pill.getAttribute('data-routine') });
     });
   });
-
-  /* ---------- Coin demo ---------- */
-
-  var coin = document.getElementById('coin');
-  if (coin) {
-    var word = document.getElementById('coin-word');
-    var sub = document.getElementById('coin-sub');
-    var toast = document.getElementById('coin-toast');
-    var toastMessage = document.getElementById('coin-message');
-    var undo = document.getElementById('coin-undo');
-    var saved = false;
-
-    var setSaved = function (next) {
-      saved = next;
-      word.textContent = saved ? 'SAVED' : 'TAP';
-      sub.textContent = saved ? 'Sunday reset' : 'to log';
-      toastMessage.textContent = saved ? 'Wash day saved. 6 wash days in a row.' : 'Try it: tap the coin.';
-      toast.classList.toggle('toast--saved', saved);
-      toast.classList.toggle('on-dark', saved);
-      undo.hidden = !saved;
-      coin.setAttribute('aria-label', saved ? 'Saved Sunday reset. Tap again to undo' : 'Try it: tap to log your usual routine');
-    };
-
-    coin.addEventListener('click', function () {
-      setSaved(!saved);
-      track('Demo Interacted', { action: 'coin_tapped', saved: saved });
-    });
-    undo.addEventListener('click', function () {
-      setSaved(false);
-      coin.focus();
-    });
-  }
 
   window.Strand = { device: device, setting: setting, source: source, track: track, setUpForm: setUpForm, each: each };
 })();

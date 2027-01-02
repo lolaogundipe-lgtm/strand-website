@@ -14,7 +14,15 @@
  */
 var SHEETS = { updates: 'Updates', android: 'Android', send_link: 'Link requests', research: 'Research' };
 
+// Open the /exec URL in a browser to see which version is live. Change this whenever the script changes.
+var VERSION = '2027-01-01-formula-block';
+
+function doGet() {
+  return json_({ ok: true, version: VERSION });
+}
+
 function doPost(e) {
+  var cache, mark; // mark is set once this request has claimed its hour
   try {
     var body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (body.company) return json_({ ok: true }); // honeypot field, bots fill it
@@ -28,20 +36,21 @@ function doPost(e) {
     if (list === 'research' && !research) return json_({ ok: false, error: 'consent_required' });
 
     // One email per address per list per hour, so the form can't be used to flood someone's inbox.
-    var cache = CacheService.getScriptCache();
+    cache = CacheService.getScriptCache();
     var key = list + ':' + email;
     if (cache.get(key)) return json_({ ok: true, duplicate: true });
     cache.put(key, '1', 3600);
+    mark = key;
 
     var now = new Date().toISOString();
     var sheet = sheet_(SHEETS[list]);
     var src = String(body.source || '').slice(0, 64);
     if (list === 'research') {
       var a = body.answers || {};
-      sheet.appendRow([now, email, String(body.segment || ''), a.phone || '', a.last_wash || '', a.routine || '',
-        a.tracking || '', a.tries_new || '', a.commit || '', research, marketing, src]);
+      sheet.appendRow([now, text_(email), text_(body.segment), text_(a.phone), text_(a.last_wash), text_(a.routine),
+        text_(a.tracking), text_(a.tries_new), text_(a.commit), research, marketing, text_(src)]);
     } else {
-      sheet.appendRow([now, email, marketing, src]);
+      sheet.appendRow([now, text_(email), marketing, text_(src)]);
     }
 
     var props = PropertiesService.getScriptProperties();
@@ -61,6 +70,7 @@ function doPost(e) {
     return json_({ ok: true });
   } catch (err) {
     console.error(err);
+    if (mark) cache.remove(mark); // it failed, so let them try again straight away
     return json_({ ok: false, error: 'server' });
   }
 }
@@ -76,6 +86,12 @@ function sheet_(name) {
       : ['submitted_at', 'email', 'marketing_consent', 'source']);
   }
   return sh;
+}
+
+// Anyone can post to this script. A leading apostrophe makes Sheets keep the value as text, never a formula.
+function text_(value) {
+  var s = String(value || '').slice(0, 254);
+  return /^\s*[=+\-@]/.test(s) ? "'" + s : s;
 }
 
 function json_(obj) {
