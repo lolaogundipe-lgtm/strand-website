@@ -268,11 +268,6 @@ a:hover { color: var(--blue-deep); }
 
 .also .container { padding-block: 80px; }
 .also__label { font-size: 14px; font-weight: 500; margin-bottom: 32px; }
-.also__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-.feature { padding: 24px; background: var(--ink-raised); border: 1px solid var(--border-dark); border-radius: var(--radius-card); }
-.feature svg { display: block; fill: none; stroke: var(--blue-on-dark); stroke-width: 1.5; }
-.feature h3 { margin: 22px 0 8px; }
-.feature p { font-size: 14px; line-height: 20px; color: var(--on-dark-secondary); }
 .also__privacy {
   display: flex;
   flex-wrap: wrap;

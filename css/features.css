@@ -1,0 +1,107 @@
+/* "Also in Strand": one phone playing a short clip of each feature. Home page only. */
+
+.fx__head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 24px; }
+.fx__head .also__label { margin: 0; }
+.fx__toggle {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px;
+  border: 0; background: none; color: var(--on-dark-secondary); cursor: pointer;
+  font-size: 14px; font-weight: 500;
+}
+.fx__toggle:hover { color: var(--on-dark); }
+.fx__toggle svg { width: 16px; height: 16px; fill: currentColor; }
+.fx__toggle .fx__play, .fx__toggle.is-paused .fx__pause { display: none; }
+.fx__toggle.is-paused .fx__play { display: block; }
+
+.fx__show { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+
+/* Features */
+.fx__item {
+  position: relative; display: grid; grid-template-columns: 24px 1fr; gap: 4px 20px; width: 100%; padding: 20px 0;
+  border: 0; border-top: 1px solid var(--border-dark); background: none; color: var(--on-dark-secondary);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.fx__item:last-child { border-bottom: 1px solid var(--border-dark); }
+.fx__item svg { width: 24px; height: 24px; fill: none; stroke: var(--on-dark-label); stroke-width: 1.5; }
+.fx__item b { font-size: 18px; line-height: 24px; font-weight: 500; }
+.fx__item span { grid-column: 2; font-size: 14px; line-height: 20px; }
+.fx__item:hover b, .fx__item[aria-pressed="true"] b { color: var(--on-dark); }
+.fx__item[aria-pressed="true"] svg { stroke: var(--blue-on-dark); }
+.fx__item:focus-visible, .fx__toggle:focus-visible { outline: 2px solid var(--blue-on-dark); outline-offset: 3px; }
+.fx__item i {
+  position: absolute; top: -1px; left: 0; right: 0; height: 2px;
+  background: var(--blue-on-dark); transform: scaleX(var(--progress, 0)); transform-origin: left;
+}
+.fx__caption { display: none; }
+
+/* Phone on the chrome disc. Clipped sideways, because a turning disc is wider than it looks. */
+.also { overflow-x: clip; }
+.fx__stage { position: relative; display: flex; align-items: center; justify-content: center; height: 680px; perspective: 1400px; }
+.fx__disc {
+  position: absolute; width: 540px; max-width: 100%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--chrome); opacity: .9; transition: transform 1.4s cubic-bezier(.2, .8, .2, 1);
+}
+.fx__phone {
+  position: relative; width: 308px; height: 644px; padding: 12px; border-radius: 54px; background: #050506;
+  box-shadow: 0 0 0 1.5px #2b2b2f, 0 0 0 4px #77777c, 0 0 0 5px #3a3a3e, 0 50px 80px -10px rgba(0, 0, 0, .65), 0 18px 30px rgba(0, 0, 0, .45);
+}
+.fx__phone.is-turning { animation: fx-turn 1s cubic-bezier(.2, .8, .2, 1); }
+@keyframes fx-turn { from { transform: rotateY(-15deg) rotateX(3deg) scale(.975); } }
+.fx__edge {
+  position: absolute; inset: -5px; padding: 4px; border-radius: 59px; pointer-events: none;
+  background: linear-gradient(100deg, #e9e9ec 0%, #8b8b90 7%, #4a4a4e 20%, #9a9a9f 50%, #48484c 78%, #a9a9ae 93%, #5b5b60 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.fx__key { position: absolute; z-index: -1; left: -8px; width: 4px; border-radius: 2px; background: linear-gradient(90deg, #4c4c50, #a5a5aa 45%, #525256); }
+.fx__key:nth-child(1) { top: 112px; height: 26px; }
+.fx__key:nth-child(2) { top: 160px; height: 50px; }
+.fx__key:nth-child(3) { top: 222px; height: 50px; }
+.fx__key:nth-child(4) { top: 182px; left: auto; right: -8px; height: 80px; }
+
+.fx__screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 42px; background: var(--bone); color: var(--ink); isolation: isolate; }
+.fx__scene { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; }
+.fx__scene.is-on { z-index: 1; opacity: 1; }
+.fx__scene img, .fx__scene video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.fx__scene video[hidden] { display: none; }
+.fx__bar {
+  position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 23px 0 30px; font: 500 13px/18px -apple-system, var(--font-sans); transition: color .25s;
+}
+.fx__bar svg { width: 50px; height: 12px; fill: currentColor; }
+.fx__island { position: absolute; z-index: 3; top: 10px; left: 50%; width: 84px; height: 25px; margin-left: -42px; border-radius: 13px; background: #000; }
+.fx__island::after {
+  content: ""; position: absolute; top: 7px; right: 7px; width: 11px; height: 11px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #33406b 0, #10131f 45%, #050507 75%);
+}
+.fx__home { position: absolute; z-index: 2; bottom: 6px; left: 50%; width: 104px; height: 4px; margin-left: -52px; border-radius: 2px; background: currentColor; opacity: .85; }
+.fx__glass {
+  position: absolute; z-index: 4; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, .05) 22%, transparent 22.4%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35);
+}
+/* The camera view is dark, so the phone's own clock and icons turn white */
+.fx__screen.is-camera { color: #fff; }
+
+@media (max-width: 899px) {
+  .fx__show { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .fx__stage { order: -1; align-items: flex-start; height: 628px; padding-top: 14px; touch-action: pan-y; }
+  .fx__disc { top: 120px; width: 380px; }
+  .fx__phone { width: 286px; height: 598px; border-radius: 50px; }
+  .fx__edge { border-radius: 55px; }
+  .fx__screen { border-radius: 39px; }
+
+  /* Icons with the chosen feature's text underneath. Without JavaScript the full list stays. */
+  .fx.is-ready .fx__list { display: flex; gap: 8px; }
+  .fx.is-ready .fx__item { flex: 1; grid-template-columns: 1fr; place-items: center; min-height: 54px; padding: 14px 0; border: 0; border-top: 2px solid var(--border-dark); }
+  .fx.is-ready .fx__item i { top: -2px; }
+  .fx.is-ready .fx__item b, .fx.is-ready .fx__item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fx.is-ready .fx__caption { display: block; min-height: 76px; margin-top: 8px; }
+  .fx__caption strong { display: block; font-size: 20px; line-height: 28px; font-weight: 500; }
+  .fx__caption p { margin-top: 4px; color: var(--on-dark-secondary); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx__phone.is-turning { animation: none; }
+  .fx__disc, .fx__scene, .fx__bar { transition: none; }
+}
